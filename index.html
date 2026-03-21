@@ -5,789 +5,286 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KompassPro Mini | Dein Karriereprofil</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:      #0D1117;
-    --surface: #161B25;
-    --surface2:#1C2333;
-    --steel:   #2E7EB8;
-    --steel2:  #1A6AA0;
-    --mint:    #2DD4A0;
-    --warm:    #E8855A;
-    --text:    #EDF2FF;
-    --muted:   rgba(237,242,255,0.5);
-    --border:  rgba(45,212,160,0.15);
-    --radius:  22px;
+    --bg:     #0D1117;
+    --surface:#161B25;
+    --mint:   #2DD4A0;
+    --steel:  #5BA4CF;
+    --warm:   #E8855A;
+    --text:   #EDF2FF;
+    --muted:  rgba(237,242,255,0.5);
+    --border: rgba(45,212,160,0.15);
   }
 
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
-body {
-background: var(–bg);
-font-family: ‘Inter’, sans-serif;
+html, body {
+background-color: #0D1117 !important;
+background: #0D1117 !important;
+color: #EDF2FF;
 min-height: 100vh;
-display: flex;
-align-items: center;
-justify-content: center;
-padding: 24px 16px;
-position: relative;
-overflow-x: hidden;
+font-family: -apple-system, ‘SF Pro Display’, ‘Helvetica Neue’, Helvetica, sans-serif;
+}
+
+body {
+display:flex; align-items:center; justify-content:center;
+padding:24px 16px; position:relative; overflow-x:hidden;
 }
 
 body::before {
-content:’’;
-position:fixed; top:-150px; right:-150px;
+content:’’; position:fixed; top:-150px; right:-150px;
 width:500px; height:500px;
-background: radial-gradient(circle, rgba(45,212,160,0.06) 0%, transparent 65%);
-pointer-events:none;
+background:radial-gradient(circle,rgba(45,212,160,0.06) 0%,transparent 65%);
+pointer-events:none; z-index:0;
 }
 body::after {
-content:’’;
-position:fixed; bottom:-150px; left:-150px;
+content:’’; position:fixed; bottom:-150px; left:-150px;
 width:400px; height:400px;
-background: radial-gradient(circle, rgba(46,126,184,0.07) 0%, transparent 65%);
-pointer-events:none;
+background:radial-gradient(circle,rgba(46,126,184,0.07) 0%,transparent 65%);
+pointer-events:none; z-index:0;
 }
 
 .card {
-max-width: 560px;
-width: 100%;
-background: var(–surface);
-border: 1px solid var(–border);
-border-radius: 28px;
-padding: 36px 32px;
-box-shadow: 0 32px 80px rgba(0,0,0,0.7);
-position: relative;
-z-index: 1;
-animation: up 0.35s ease both;
+max-width:560px; width:100%;
+background:#161B25;
+border:1px solid rgba(45,212,160,0.15);
+border-radius:28px; padding:36px 28px;
+box-shadow:0 32px 80px rgba(0,0,0,0.7);
+position:relative; z-index:1;
+animation:up 0.35s ease both;
 }
-@keyframes up {
-from { opacity:0; transform:translateY(14px); }
-to   { opacity:1; transform:translateY(0); }
-}
+@keyframes up { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
 
-/* LOGO */
-.logo {
-display:flex; align-items:center; gap:8px; margin-bottom:28px;
-}
+.logo { display:flex; align-items:center; gap:8px; margin-bottom:24px; }
 .logo-icon { font-size:22px; }
-.logo-name {
-font-family:‘Syne’,sans-serif;
-color: var(–mint);
-font-size:18px; letter-spacing:0.04em;
-}
-.logo-badge {
-margin-left:auto;
-background: rgba(45,212,160,0.1);
-border: 1px solid rgba(45,212,160,0.25);
-color: var(–mint);
-font-size:10px; font-weight:700;
-letter-spacing:0.1em; padding:3px 10px;
-border-radius:50px; text-transform:uppercase;
-}
+.logo-name { color:#2DD4A0; font-size:19px; font-weight:800; letter-spacing:0.04em; }
+.logo-badge { margin-left:auto; background:rgba(45,212,160,0.1); border:1px solid rgba(45,212,160,0.25); color:#2DD4A0; font-size:10px; font-weight:700; letter-spacing:0.1em; padding:3px 10px; border-radius:50px; text-transform:uppercase; }
 
-/* LANG TOGGLE */
-.lang-toggle {
-display:flex; gap:6px; margin-bottom:24px;
-}
-.lang-btn {
-padding:5px 14px; border-radius:50px; font-size:12px; font-weight:700;
-font-family:‘Inter’,sans-serif; cursor:pointer; transition:all 0.2s;
-border:1px solid rgba(255,255,255,0.12);
-background:transparent; color:var(–muted);
-}
-.lang-btn.active {
-background:rgba(45,212,160,0.15);
-border-color:rgba(45,212,160,0.4);
-color:var(–mint);
-}
+.lang-toggle { display:flex; gap:6px; margin-bottom:20px; }
+.lang-btn { padding:5px 14px; border-radius:50px; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; transition:all 0.2s; border:1px solid rgba(255,255,255,0.12); background:transparent; color:rgba(237,242,255,0.4); }
+.lang-btn.active { background:rgba(45,212,160,0.15); border-color:rgba(45,212,160,0.4); color:#2DD4A0; }
 
-/* INTRO */
-.intro-label {
-font-size:11px; font-weight:700; letter-spacing:0.12em;
-color:var(–mint); text-transform:uppercase; margin-bottom:12px;
-}
-.intro-title {
-font-family:‘Syne’,sans-serif;
-font-size:28px; color:var(–text); line-height:1.25; margin-bottom:12px;
-}
-.intro-sub {
-color:var(–muted); font-size:14px; line-height:1.65; margin-bottom:28px;
-}
+.intro-label { font-size:11px; font-weight:700; letter-spacing:0.12em; color:#2DD4A0; text-transform:uppercase; margin-bottom:12px; }
+.intro-title { font-size:25px; font-weight:800; color:#EDF2FF; line-height:1.25; margin-bottom:12px; }
+.intro-sub { color:rgba(237,242,255,0.5); font-size:14px; line-height:1.65; margin-bottom:28px; }
 
 .type-pills { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px; }
-.type-pill {
-display:flex; align-items:center; gap:8px;
-padding:7px 16px; border-radius:50px;
-border:1px solid rgba(255,255,255,0.1);
-background:rgba(255,255,255,0.03);
-font-size:13px; font-weight:600; color:var(–text);
-}
-.type-pill .dot { width:8px; height:8px; border-radius:50%; }
+.type-pill { display:flex; align-items:center; gap:8px; padding:7px 16px; border-radius:50px; border:1px solid rgba(255,255,255,0.1); background:rgba(255,255,255,0.03); font-size:13px; font-weight:600; color:#EDF2FF; }
+.type-pill .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
-/* INPUT */
-.input-label {
-font-size:11px; font-weight:700; letter-spacing:0.08em;
-color:var(–muted); text-transform:uppercase;
-margin-bottom:8px; display:block;
-}
-.name-input {
-width:100%; background:rgba(255,255,255,0.04);
-border:1px solid rgba(255,255,255,0.1);
-border-radius:12px; padding:13px 18px;
-font-size:15px; font-family:‘Inter’,sans-serif;
-color:var(–text); margin-bottom:24px; transition:border-color 0.2s;
-}
+.input-label { font-size:11px; font-weight:700; letter-spacing:0.08em; color:rgba(237,242,255,0.45); text-transform:uppercase; margin-bottom:8px; display:block; }
+.name-input { width:100%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.12); border-radius:12px; padding:13px 18px; font-size:15px; font-family:inherit; color:#EDF2FF; margin-bottom:24px; transition:border-color 0.2s; }
 .name-input:focus { outline:none; border-color:rgba(45,212,160,0.5); }
-.name-input::placeholder { color:rgba(237,242,255,0.25); }
+.name-input::placeholder { color:rgba(237,242,255,0.22); }
 
-/* BUTTONS */
-.btn-primary {
-width:100%; background:var(–mint); color:#0D1117;
-border:none; border-radius:12px; padding:15px;
-font-size:15px; font-weight:700; font-family:‘Inter’,sans-serif;
-cursor:pointer; letter-spacing:0.02em;
-transition:transform 0.15s, filter 0.15s;
-}
+.btn-primary { width:100%; background:#2DD4A0; color:#0D1117; border:none; border-radius:12px; padding:15px; font-size:15px; font-weight:700; font-family:inherit; cursor:pointer; letter-spacing:0.02em; transition:transform 0.15s,filter 0.15s; }
 .btn-primary:hover { filter:brightness(1.08); transform:translateY(-1px); }
-.btn-primary:disabled { opacity:0.3; cursor:not-allowed; transform:none; filter:none; }
 
-.btn-ghost {
-width:100%; background:transparent;
-border:1px solid rgba(45,212,160,0.3);
-border-radius:12px; padding:13px;
-font-size:14px; font-weight:600;
-font-family:‘Inter’,sans-serif;
-color:var(–mint); cursor:pointer; margin-top:12px;
-transition:background 0.2s;
-}
+.btn-ghost { width:100%; background:transparent; border:1px solid rgba(45,212,160,0.3); border-radius:12px; padding:13px; font-size:14px; font-weight:600; font-family:inherit; color:#2DD4A0; cursor:pointer; margin-top:12px; transition:background 0.2s; }
 .btn-ghost:hover { background:rgba(45,212,160,0.07); }
 
-.meta { text-align:center; color:rgba(237,242,255,0.25); font-size:12px; margin-top:16px; }
+.meta { text-align:center; color:rgba(237,242,255,0.22); font-size:12px; margin-top:16px; }
 
-/* PROGRESS */
 .progress-wrap { display:flex; align-items:center; gap:12px; margin-bottom:32px; }
-.progress-track {
-flex:1; height:4px;
-background:rgba(255,255,255,0.07);
-border-radius:4px; overflow:hidden;
-}
-.progress-fill {
-height:100%; background:var(–mint); border-radius:4px;
-transition:width 0.4s cubic-bezier(0.4,0,0.2,1);
-}
-.progress-text { font-size:12px; color:var(–muted); font-weight:600; white-space:nowrap; }
+.progress-track { flex:1; height:4px; background:rgba(255,255,255,0.07); border-radius:4px; overflow:hidden; }
+.progress-fill { height:100%; background:#2DD4A0; border-radius:4px; transition:width 0.4s cubic-bezier(0.4,0,0.2,1); }
+.progress-text { font-size:12px; color:rgba(237,242,255,0.4); font-weight:600; white-space:nowrap; }
 
-/* QUESTION */
-.q-num {
-font-size:11px; font-weight:700; letter-spacing:0.12em;
-color:var(–mint); text-transform:uppercase; margin-bottom:10px;
-}
-.q-text {
-font-family:‘Syne’,sans-serif;
-font-size:21px; color:var(–text); line-height:1.35; margin-bottom:24px;
-}
+.q-num { font-size:11px; font-weight:700; letter-spacing:0.12em; color:#2DD4A0; text-transform:uppercase; margin-bottom:10px; }
+.q-text { font-size:20px; font-weight:800; color:#EDF2FF; line-height:1.35; margin-bottom:24px; }
 
-/* OPTIONS */
 .options { display:flex; flex-direction:column; gap:10px; }
-.opt {
-display:flex; align-items:center; gap:14px;
-background:rgba(255,255,255,0.03);
-border:1px solid rgba(255,255,255,0.08);
-border-radius:14px; padding:14px 16px;
-cursor:pointer; text-align:left;
-font-family:‘Inter’,sans-serif; width:100%;
-transition:all 0.18s;
-}
-.opt:hover { background:rgba(45,212,160,0.07); border-color:rgba(45,212,160,0.3); transform:translateX(3px); }
+.opt { display:flex; align-items:center; gap:14px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:14px 16px; cursor:pointer; text-align:left; font-family:inherit; width:100%; transition:all 0.18s; }
+.opt:hover { background:rgba(45,212,160,0.07); border-color:rgba(45,212,160,0.35); transform:translateX(3px); }
 .opt.selected { background:rgba(45,212,160,0.12); border-color:rgba(45,212,160,0.65); transform:translateX(3px); }
-.opt-key {
-width:34px; height:34px; border-radius:50%;
-background:rgba(255,255,255,0.07);
-color:rgba(237,242,255,0.45);
-display:flex; align-items:center; justify-content:center;
-font-size:13px; font-weight:800; flex-shrink:0; transition:all 0.18s;
-}
-.opt.selected .opt-key { background:var(–mint); color:#0D1117; }
-.opt-label { font-size:14px; font-weight:500; color:rgba(237,242,255,0.85); line-height:1.4; }
+.opt-key { width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.07); color:rgba(237,242,255,0.4); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0; transition:all 0.18s; }
+.opt.selected .opt-key { background:#2DD4A0; color:#0D1117; }
+.opt-label { font-size:14px; font-weight:500; color:rgba(237,242,255,0.88); line-height:1.4; }
 
-/* RESULT */
-.result-top {
-text-align:center; padding-bottom:24px;
-border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:24px;
-}
-.result-emoji { font-size:54px; margin-bottom:12px; }
-.result-tag {
-display:inline-block; padding:5px 16px; border-radius:50px;
-font-size:11px; font-weight:700; letter-spacing:0.1em;
-text-transform:uppercase; margin-bottom:10px;
-}
-.result-name {
-font-family:‘Syne’,sans-serif;
-font-size:26px; color:var(–text); margin-bottom:8px;
-}
-.result-sub { font-size:13px; color:var(–muted); line-height:1.65; max-width:400px; margin:0 auto; }
+.result-top { text-align:center; padding-bottom:24px; border-bottom:1px solid rgba(255,255,255,0.07); margin-bottom:24px; }
+.result-emoji { font-size:52px; margin-bottom:12px; }
+.result-tag { display:inline-block; padding:5px 16px; border-radius:50px; font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px; }
+.result-name { font-size:25px; font-weight:800; color:#EDF2FF; margin-bottom:8px; }
+.result-sub { font-size:13px; color:rgba(237,242,255,0.5); line-height:1.65; max-width:400px; margin:0 auto; }
 
-.section-title {
-font-size:11px; font-weight:700; letter-spacing:0.1em;
-text-transform:uppercase; color:rgba(237,242,255,0.3); margin-bottom:14px;
-}
+.section-title { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(237,242,255,0.28); margin-bottom:14px; }
 .score-section { margin-bottom:24px; }
 .score-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
-.score-name { font-size:13px; font-weight:600; color:var(–muted); width:90px; flex-shrink:0; }
-.score-track {
-flex:1; height:6px;
-background:rgba(255,255,255,0.07);
-border-radius:6px; overflow:hidden;
-}
+.score-name { font-size:13px; font-weight:600; color:rgba(237,242,255,0.48); width:90px; flex-shrink:0; }
+.score-track { flex:1; height:6px; background:rgba(255,255,255,0.07); border-radius:6px; overflow:hidden; }
 .score-fill { height:100%; border-radius:6px; transition:width 0.8s cubic-bezier(0.4,0,0.2,1); }
 .score-val { font-size:12px; font-weight:700; width:24px; text-align:right; }
 
 .traits { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
-.trait {
-padding:5px 13px; border-radius:50px;
-font-size:12px; font-weight:600; border:1px solid;
-}
+.trait { padding:5px 13px; border-radius:50px; font-size:12px; font-weight:600; border:1px solid; }
 
 .career-grid { display:flex; flex-wrap:wrap; gap:8px; }
-.career-item {
-padding:7px 14px;
-background:rgba(255,255,255,0.04);
-border:1px solid rgba(255,255,255,0.09);
-border-radius:10px; font-size:13px; color:rgba(237,242,255,0.8);
-}
+.career-item { padding:7px 14px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.09); border-radius:10px; font-size:13px; color:rgba(237,242,255,0.82); }
 
-.profile-card {
-background:rgba(13,17,23,0.8);
-border:1px solid rgba(45,212,160,0.2);
-border-radius:16px; padding:18px 20px; margin-bottom:16px;
-}
+.profile-card { background:rgba(13,17,23,0.9); border:1px solid rgba(45,212,160,0.2); border-radius:16px; padding:18px 20px; margin-bottom:16px; }
 .profile-card-header { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
-.profile-card-header span { font-size:14px; font-weight:700; color:var(–mint); }
-.profile-card p { font-size:13px; color:var(–muted); line-height:1.7; white-space:pre-line; margin-bottom:10px; }
-.profile-card-footer {
-font-size:10px; color:rgba(237,242,255,0.22);
-border-top:1px solid rgba(255,255,255,0.07); padding-top:8px;
-}
+.profile-card-header span { font-size:14px; font-weight:700; color:#2DD4A0; }
+.profile-card p { font-size:13px; color:rgba(237,242,255,0.5); line-height:1.7; white-space:pre-line; margin-bottom:10px; }
+.profile-card-footer { font-size:10px; color:rgba(237,242,255,0.2); border-top:1px solid rgba(255,255,255,0.07); padding-top:8px; }
 
 .share-row { display:flex; gap:10px; margin-bottom:12px; }
-.btn-share {
-flex:1; background:rgba(45,212,160,0.08);
-border:1px solid rgba(45,212,160,0.3);
-border-radius:10px; padding:10px;
-font-size:13px; font-weight:600;
-font-family:‘Inter’,sans-serif; color:var(–mint);
-cursor:pointer; transition:background 0.2s;
-}
+.btn-share { flex:1; background:rgba(45,212,160,0.08); border:1px solid rgba(45,212,160,0.3); border-radius:10px; padding:10px; font-size:13px; font-weight:600; font-family:inherit; color:#2DD4A0; cursor:pointer; transition:background 0.2s; }
 .btn-share:hover { background:rgba(45,212,160,0.18); }
 
 footer { text-align:center; font-size:11px; color:rgba(237,242,255,0.18); margin-top:16px; }
 
-@media(max-width:480px) {
-.card { padding:26px 18px; border-radius:22px; }
-.intro-title, .result-name { font-size:23px; }
-.q-text { font-size:18px; }
-}
+@media(max-width:480px) { .card{padding:28px 18px;border-radius:22px;} .intro-title,.result-name{font-size:21px;} .q-text{font-size:17px;} }
 </style>
 
 </head>
 <body>
 <div id="app"></div>
-
 <script>
-// ══════════════════════════════════════════
-//  DİL TESPİTİ
-// ══════════════════════════════════════════
-function detectLang() {
-  const nav = navigator.language || navigator.userLanguage || "en";
-  const code = nav.toLowerCase().slice(0,2);
-  if (code === "de") return "de";
-  return "en"; // Türkçe dahil diğerleri → İngilizce
-}
+function detectLang(){const n=navigator.language||"en";return n.toLowerCase().startsWith("de")?"de":"en";}
 
-// ══════════════════════════════════════════
-//  İÇERİK (DE / EN)
-// ══════════════════════════════════════════
-const CONTENT = {
-  de: {
-    appName: "KompassPro",
-    tagline: "Dein Karriereprofil",
-    introLabel: "10-Fragen Karrieretest",
-    introTitle: "Welcher Karrieretyp bist du?",
-    introSub: "Analytiker, Netzwerker oder Macher? Finde dein europäisches Karriereprofil in 3 Minuten.",
-    namePlaceholder: "Besucher",
-    nameLabel: "Dein Name oder Pseudonym",
-    startBtn: "Test starten →",
-    metaLine: "~3 Minuten · kostenlos · ohne Registrierung",
-    nextAuto: "Weiter",
-    resultLabel: "Ergebnis",
-    sectionScores: "Punkteverteilung",
-    sectionTraits: "Deine Stärken",
-    sectionCareers: "Passende Berufe",
-    profileCardTitle: "🧭 Mein KompassPro Profil",
-    copyBtn: "📋 Kopieren",
-    shareBtn: "📤 Teilen",
-    restartBtn: "↺ Wiederholen",
-    footer: "KompassPro Mini v1 · PACDI Digital Navigation Ecosystem",
-    questionLabel: "Frage",
-    of: "von",
-    copiedMsg: "✅ Kopiert",
-    questionMark: "?",
-  },
-  en: {
-    appName: "KompassPro",
-    tagline: "Your Career Profile",
-    introLabel: "10-Question Career Test",
-    introTitle: "Which career type are you?",
-    introSub: "Analyst, Connector or Driver? Discover your European career profile in 3 minutes.",
-    namePlaceholder: "Visitor",
-    nameLabel: "Your name or alias",
-    startBtn: "Start Test →",
-    metaLine: "~3 minutes · free · no registration",
-    nextAuto: "Next",
-    resultLabel: "Result",
-    sectionScores: "Score Breakdown",
-    sectionTraits: "Your Strengths",
-    sectionCareers: "Matching Careers",
-    profileCardTitle: "🧭 My KompassPro Profile",
-    copyBtn: "📋 Copy",
-    shareBtn: "📤 Share",
-    restartBtn: "↺ Retake",
-    footer: "KompassPro Mini v1 · PACDI Digital Navigation Ecosystem",
-    questionLabel: "Question",
-    of: "of",
-    copiedMsg: "✅ Copied",
-    questionMark: "?",
-  }
+const CONTENT={
+de:{appName:“KompassPro”,introLabel:“10-Fragen Karrieretest”,introTitle:“Welcher Karrieretyp bist du?”,introSub:“Analytiker, Connector oder Driver? Entdecke dein europäisches Karriereprofil.”,namePlaceholder:“Besucher”,nameLabel:“Dein Name oder Pseudonym”,startBtn:“Test starten →”,metaLine:“~3 Minuten · kostenlos · ohne Registrierung”,resultLabel:“Ergebnis”,sectionScores:“Punkteverteilung”,sectionTraits:“Deine Stärken”,sectionCareers:“Passende Berufe”,profileCardTitle:“🧭 Mein KompassPro Profil”,copyBtn:“📋 Kopieren”,shareBtn:“📤 Teilen”,restartBtn:“↺ Wiederholen”,footer:“KompassPro Mini v1 · PACDI Digital Navigation Ecosystem”,questionLabel:“Frage”,of:“von”,copiedMsg:“✅ Kopiert”},
+en:{appName:“KompassPro”,introLabel:“10-Question Career Test”,introTitle:“Which career type are you?”,introSub:“Analyst, Connector or Driver? Discover your European career profile in 3 minutes.”,namePlaceholder:“Visitor”,nameLabel:“Your name or alias”,startBtn:“Start Test →”,metaLine:“~3 minutes · free · no registration”,resultLabel:“Result”,sectionScores:“Score Breakdown”,sectionTraits:“Your Strengths”,sectionCareers:“Matching Careers”,profileCardTitle:“🧭 My KompassPro Profile”,copyBtn:“📋 Copy”,shareBtn:“📤 Share”,restartBtn:“↺ Retake”,footer:“KompassPro Mini v1 · PACDI Digital Navigation Ecosystem”,questionLabel:“Question”,of:“of”,copiedMsg:“✅ Copied”}
 };
 
-// ══════════════════════════════════════════
-//  3 TİP — AVRUPA İŞ DÜNYASI
-// ══════════════════════════════════════════
-const TYPES = {
-  de: {
-    AN: {
-      id:"AN", emoji:"🔬",
-      name:"Analytiker",
-      tag:"STRUKTURIERTES DENKEN",
-      color:"#5BA4CF",
-      tagBg:"rgba(91,164,207,0.15)",
-      desc:"Du arbeitest präzise, denkst in Systemen und triffst Entscheidungen auf Basis von Fakten. In komplexen Situationen behältst du den Überblick und findest strukturierte Lösungen.",
-      traits:["Präzise","Strategisch","Verlässlich","Faktenbasiert"],
-      careers:["Softwareentwickler/in","Data Analyst","Unternehmensberater/in","Projektmanager/in","Wirtschaftsprüfer/in","Wissenschaftler/in"]
-    },
-    CO: {
-      id:"CO", emoji:"🌐",
-      name:"Connector",
-      tag:"NETZWERK & EMPATHIE",
-      color:"#2DD4A0",
-      tagBg:"rgba(45,212,160,0.15)",
-      desc:"Du bringst Menschen zusammen, kommunizierst klar und schaffst Vertrauen. Dein Einfühlungsvermögen und deine Netzwerkfähigkeiten sind dein größtes Kapital.",
-      traits:["Empathisch","Kommunikativ","Vernetzt","Teamorientiert"],
-      careers:["HR Manager/in","Coach / Trainer/in","PR & Kommunikation","Sozialarbeiter/in","Account Manager/in","Community Manager/in"]
-    },
-    DR: {
-      id:"DR", emoji:"⚡",
-      name:"Driver",
-      tag:"UMSETZUNGSKRAFT",
-      color:"#E8855A",
-      tagBg:"rgba(232,133,90,0.15)",
-      desc:"Du handelst, setzt um und überzeugst durch Ergebnisse. Unsicherheit bremst dich nicht — du siehst Chancen wo andere Risiken sehen und treibst Dinge voran.",
-      traits:["Ergebnisorientiert","Risikofreudig","Unabhängig","Innovativ"],
-      careers:["Gründer/in / Startup","Produktmanager/in","Marketing Manager/in","Vertrieb / Sales","UX Designer/in","Freelancer"]
-    }
-  },
-  en: {
-    AN: {
-      id:"AN", emoji:"🔬",
-      name:"Analyst",
-      tag:"STRUCTURED THINKING",
-      color:"#5BA4CF",
-      tagBg:"rgba(91,164,207,0.15)",
-      desc:"You work with precision, think in systems and make decisions based on facts. In complex situations you keep clarity and find structured solutions.",
-      traits:["Precise","Strategic","Reliable","Data-driven"],
-      careers:["Software Developer","Data Analyst","Management Consultant","Project Manager","Auditor","Researcher"]
-    },
-    CO: {
-      id:"CO", emoji:"🌐",
-      name:"Connector",
-      tag:"NETWORK & EMPATHY",
-      color:"#2DD4A0",
-      tagBg:"rgba(45,212,160,0.15)",
-      desc:"You bring people together, communicate clearly and build trust. Your empathy and networking abilities are your greatest asset in any work environment.",
-      traits:["Empathetic","Communicative","Well-connected","Team-oriented"],
-      careers:["HR Manager","Coach / Trainer","PR & Communications","Social Worker","Account Manager","Community Manager"]
-    },
-    DR: {
-      id:"DR", emoji:"⚡",
-      name:"Driver",
-      tag:"EXECUTION POWER",
-      color:"#E8855A",
-      tagBg:"rgba(232,133,90,0.15)",
-      desc:"You act, deliver and convince through results. Uncertainty doesn't stop you — you see opportunities where others see risk and push things forward.",
-      traits:["Results-oriented","Risk-taking","Independent","Innovative"],
-      careers:["Founder / Startup","Product Manager","Marketing Manager","Sales / Business Dev","UX Designer","Freelancer"]
-    }
-  }
+const TYPES={
+de:{AN:{id:“AN”,emoji:“🔬”,name:“Analytiker”,tag:“STRUKTURIERTES DENKEN”,color:”#5BA4CF”,tagBg:“rgba(91,164,207,0.15)”,desc:“Du arbeitest präzise, denkst in Systemen und triffst Entscheidungen auf Basis von Fakten.”,traits:[“Präzise”,“Strategisch”,“Verlässlich”,“Faktenbasiert”],careers:[“Softwareentwickler/in”,“Data Analyst”,“Unternehmensberater/in”,“Projektmanager/in”,“Wirtschaftsprüfer/in”,“Wissenschaftler/in”]},CO:{id:“CO”,emoji:“🌐”,name:“Connector”,tag:“NETZWERK & EMPATHIE”,color:”#2DD4A0”,tagBg:“rgba(45,212,160,0.15)”,desc:“Du bringst Menschen zusammen, kommunizierst klar und schaffst Vertrauen.”,traits:[“Empathisch”,“Kommunikativ”,“Vernetzt”,“Teamorientiert”],careers:[“HR Manager/in”,“Coach / Trainer/in”,“PR & Kommunikation”,“Sozialarbeiter/in”,“Account Manager/in”,“Community Manager/in”]},DR:{id:“DR”,emoji:“⚡”,name:“Driver”,tag:“UMSETZUNGSKRAFT”,color:”#E8855A”,tagBg:“rgba(232,133,90,0.15)”,desc:“Du handelst, setzt um und überzeugst durch Ergebnisse. Unsicherheit bremst dich nicht.”,traits:[“Ergebnisorientiert”,“Risikofreudig”,“Unabhängig”,“Innovativ”],careers:[“Gründer/in / Startup”,“Produktmanager/in”,“Marketing Manager/in”,“Vertrieb / Sales”,“UX Designer/in”,“Freelancer”]}},
+en:{AN:{id:“AN”,emoji:“🔬”,name:“Analyst”,tag:“STRUCTURED THINKING”,color:”#5BA4CF”,tagBg:“rgba(91,164,207,0.15)”,desc:“You work with precision, think in systems and make decisions based on facts.”,traits:[“Precise”,“Strategic”,“Reliable”,“Data-driven”],careers:[“Software Developer”,“Data Analyst”,“Management Consultant”,“Project Manager”,“Auditor”,“Researcher”]},CO:{id:“CO”,emoji:“🌐”,name:“Connector”,tag:“NETWORK & EMPATHY”,color:”#2DD4A0”,tagBg:“rgba(45,212,160,0.15)”,desc:“You bring people together, communicate clearly and build trust.”,traits:[“Empathetic”,“Communicative”,“Well-connected”,“Team-oriented”],careers:[“HR Manager”,“Coach / Trainer”,“PR & Communications”,“Social Worker”,“Account Manager”,“Community Manager”]},DR:{id:“DR”,emoji:“⚡”,name:“Driver”,tag:“EXECUTION POWER”,color:”#E8855A”,tagBg:“rgba(232,133,90,0.15)”,desc:“You act, deliver and convince through results. Uncertainty doesn’t stop you.”,traits:[“Results-oriented”,“Risk-taking”,“Independent”,“Innovative”],careers:[“Founder / Startup”,“Product Manager”,“Marketing Manager”,“Sales / Business Dev”,“UX Designer”,“Freelancer”]}}
 };
 
-// ══════════════════════════════════════════
-//  SORULAR (DE / EN)
-// ══════════════════════════════════════════
-const QUESTIONS = {
-  de: [
-    { q:"Wie triffst du wichtige Entscheidungen?",
-      opts:[{text:"Ich analysiere Daten und Fakten", scores:{AN:10,CO:0,DR:0}},{text:"Ich hole Meinungen ein", scores:{AN:0,CO:10,DR:0}},{text:"Ich vertraue meinem Instinkt", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Wenn du auf ein Problem stößt?",
-      opts:[{text:"Ich analysiere gründlich", scores:{AN:10,CO:5,DR:0}},{text:"Ich frage jemanden um Rat", scores:{AN:5,CO:10,DR:0}},{text:"Ich probiere sofort etwas aus", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"Wie würdest du deinen Arbeitsstil beschreiben?",
-      opts:[{text:"Strukturiert und methodisch", scores:{AN:10,CO:0,DR:5}},{text:"Flexibel und anpassungsfähig", scores:{AN:0,CO:10,DR:5}},{text:"Schnell und zielorientiert", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"In einem neuen Team — was machst du zuerst?",
-      opts:[{text:"Ich beobachte, bevor ich handle", scores:{AN:10,CO:5,DR:0}},{text:"Ich knüpfe Kontakte", scores:{AN:0,CO:10,DR:5}},{text:"Ich übernehme Initiative", scores:{AN:5,CO:0,DR:10}}]},
-    { q:"Wie gehst du mit Risiken um?",
-      opts:[{text:"Ich berechne und minimiere sie", scores:{AN:10,CO:0,DR:5}},{text:"Ich teile sie mit anderen", scores:{AN:0,CO:10,DR:0}},{text:"Ich gehe sie ein", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Was motiviert dich am meisten?",
-      opts:[{text:"Präzise, qualitativ hochwertige Ergebnisse", scores:{AN:10,CO:5,DR:0}},{text:"Starke Beziehungen und Zusammenarbeit", scores:{AN:0,CO:10,DR:0}},{text:"Große Wirkung und neue Chancen", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Deine ideale Arbeitsumgebung?",
-      opts:[{text:"Ruhig, fokussiert, strukturiert", scores:{AN:10,CO:0,DR:5}},{text:"Kollaborativ, offen, teamorientiert", scores:{AN:0,CO:10,DR:5}},{text:"Dynamisch, schnell, veränderlich", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"Wie kommunizierst du am liebsten?",
-      opts:[{text:"Schriftlich, klar und präzise", scores:{AN:10,CO:5,DR:0}},{text:"Persönlich, offen, empathisch", scores:{AN:0,CO:10,DR:5}},{text:"Direkt, knapp, ergebnisorientiert", scores:{AN:5,CO:0,DR:10}}]},
-    { q:"Unter Druck reagierst du…",
-      opts:[{text:"…mit Analyse und Plan", scores:{AN:10,CO:0,DR:5}},{text:"…mit Gesprächen und Austausch", scores:{AN:0,CO:10,DR:0}},{text:"…mit sofortigem Handeln", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Wo siehst du dich in 10 Jahren?",
-      opts:[{text:"Als Experte / Expertin in meinem Fachgebiet", scores:{AN:10,CO:5,DR:0}},{text:"Als Führungskraft mit starkem Netzwerk", scores:{AN:0,CO:10,DR:5}},{text:"Als Gründer/in oder unabhängiger Profi", scores:{AN:0,CO:0,DR:10}}]}
-  ],
-  en: [
-    { q:"How do you make important decisions?",
-      opts:[{text:"I analyse data and facts", scores:{AN:10,CO:0,DR:0}},{text:"I gather other people's opinions", scores:{AN:0,CO:10,DR:0}},{text:"I trust my instincts", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"When you encounter a problem?",
-      opts:[{text:"I analyse it thoroughly", scores:{AN:10,CO:5,DR:0}},{text:"I ask someone for advice", scores:{AN:5,CO:10,DR:0}},{text:"I try something straight away", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"How would you describe your work style?",
-      opts:[{text:"Structured and methodical", scores:{AN:10,CO:0,DR:5}},{text:"Flexible and adaptable", scores:{AN:0,CO:10,DR:5}},{text:"Fast and goal-oriented", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"In a new team — what do you do first?",
-      opts:[{text:"I observe before I act", scores:{AN:10,CO:5,DR:0}},{text:"I build relationships", scores:{AN:0,CO:10,DR:5}},{text:"I take the initiative", scores:{AN:5,CO:0,DR:10}}]},
-    { q:"How do you handle risk?",
-      opts:[{text:"I calculate and minimise it", scores:{AN:10,CO:0,DR:5}},{text:"I share it with others", scores:{AN:0,CO:10,DR:0}},{text:"I take it on", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"What motivates you most?",
-      opts:[{text:"Precise, high-quality results", scores:{AN:10,CO:5,DR:0}},{text:"Strong relationships and collaboration", scores:{AN:0,CO:10,DR:0}},{text:"Big impact and new opportunities", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Your ideal work environment?",
-      opts:[{text:"Quiet, focused, structured", scores:{AN:10,CO:0,DR:5}},{text:"Collaborative, open, team-oriented", scores:{AN:0,CO:10,DR:5}},{text:"Dynamic, fast-paced, ever-changing", scores:{AN:0,CO:0,DR:10}}]},
-    { q:"How do you prefer to communicate?",
-      opts:[{text:"In writing, clearly and precisely", scores:{AN:10,CO:5,DR:0}},{text:"In person, openly and empathetically", scores:{AN:0,CO:10,DR:5}},{text:"Directly, briefly, results-focused", scores:{AN:5,CO:0,DR:10}}]},
-    { q:"Under pressure you respond…",
-      opts:[{text:"…with analysis and a plan", scores:{AN:10,CO:0,DR:5}},{text:"…by talking it through with others", scores:{AN:0,CO:10,DR:0}},{text:"…by taking immediate action", scores:{AN:0,CO:5,DR:10}}]},
-    { q:"Where do you see yourself in 10 years?",
-      opts:[{text:"As an expert in my field", scores:{AN:10,CO:5,DR:0}},{text:"As a leader with a strong network", scores:{AN:0,CO:10,DR:5}},{text:"As a founder or independent professional", scores:{AN:0,CO:0,DR:10}}]}
-  ]
+const QUESTIONS={
+de:[
+{q:“Wie triffst du wichtige Entscheidungen?”,opts:[{text:“Ich analysiere Daten und Fakten”,scores:{AN:10,CO:0,DR:0}},{text:“Ich hole Meinungen ein”,scores:{AN:0,CO:10,DR:0}},{text:“Ich vertraue meinem Instinkt”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Wenn du auf ein Problem stößt?”,opts:[{text:“Ich analysiere gründlich”,scores:{AN:10,CO:5,DR:0}},{text:“Ich frage jemanden um Rat”,scores:{AN:5,CO:10,DR:0}},{text:“Ich probiere sofort etwas aus”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“Wie würdest du deinen Arbeitsstil beschreiben?”,opts:[{text:“Strukturiert und methodisch”,scores:{AN:10,CO:0,DR:5}},{text:“Flexibel und anpassungsfähig”,scores:{AN:0,CO:10,DR:5}},{text:“Schnell und zielorientiert”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“In einem neuen Team — was machst du zuerst?”,opts:[{text:“Ich beobachte, bevor ich handle”,scores:{AN:10,CO:5,DR:0}},{text:“Ich knüpfe Kontakte”,scores:{AN:0,CO:10,DR:5}},{text:“Ich übernehme Initiative”,scores:{AN:5,CO:0,DR:10}}]},
+{q:“Wie gehst du mit Risiken um?”,opts:[{text:“Ich berechne und minimiere sie”,scores:{AN:10,CO:0,DR:5}},{text:“Ich teile sie mit anderen”,scores:{AN:0,CO:10,DR:0}},{text:“Ich gehe sie ein”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Was motiviert dich am meisten?”,opts:[{text:“Präzise, qualitativ hochwertige Ergebnisse”,scores:{AN:10,CO:5,DR:0}},{text:“Starke Beziehungen und Zusammenarbeit”,scores:{AN:0,CO:10,DR:0}},{text:“Große Wirkung und neue Chancen”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Deine ideale Arbeitsumgebung?”,opts:[{text:“Ruhig, fokussiert, strukturiert”,scores:{AN:10,CO:0,DR:5}},{text:“Kollaborativ, offen, teamorientiert”,scores:{AN:0,CO:10,DR:5}},{text:“Dynamisch, schnell, veränderlich”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“Wie kommunizierst du am liebsten?”,opts:[{text:“Schriftlich, klar und präzise”,scores:{AN:10,CO:5,DR:0}},{text:“Persönlich, offen, empathisch”,scores:{AN:0,CO:10,DR:5}},{text:“Direkt, knapp, ergebnisorientiert”,scores:{AN:5,CO:0,DR:10}}]},
+{q:“Unter Druck reagierst du…”,opts:[{text:”…mit Analyse und Plan”,scores:{AN:10,CO:0,DR:5}},{text:”…mit Gesprächen und Austausch”,scores:{AN:0,CO:10,DR:0}},{text:”…mit sofortigem Handeln”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Wo siehst du dich in 10 Jahren?”,opts:[{text:“Als Experte in meinem Fachgebiet”,scores:{AN:10,CO:5,DR:0}},{text:“Als Führungskraft mit starkem Netzwerk”,scores:{AN:0,CO:10,DR:5}},{text:“Als Gründer oder unabhängiger Profi”,scores:{AN:0,CO:0,DR:10}}]}
+],
+en:[
+{q:“How do you make important decisions?”,opts:[{text:“I analyse data and facts”,scores:{AN:10,CO:0,DR:0}},{text:“I gather other people’s opinions”,scores:{AN:0,CO:10,DR:0}},{text:“I trust my instincts”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“When you encounter a problem?”,opts:[{text:“I analyse it thoroughly”,scores:{AN:10,CO:5,DR:0}},{text:“I ask someone for advice”,scores:{AN:5,CO:10,DR:0}},{text:“I try something straight away”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“How would you describe your work style?”,opts:[{text:“Structured and methodical”,scores:{AN:10,CO:0,DR:5}},{text:“Flexible and adaptable”,scores:{AN:0,CO:10,DR:5}},{text:“Fast and goal-oriented”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“In a new team — what do you do first?”,opts:[{text:“I observe before I act”,scores:{AN:10,CO:5,DR:0}},{text:“I build relationships”,scores:{AN:0,CO:10,DR:5}},{text:“I take the initiative”,scores:{AN:5,CO:0,DR:10}}]},
+{q:“How do you handle risk?”,opts:[{text:“I calculate and minimise it”,scores:{AN:10,CO:0,DR:5}},{text:“I share it with others”,scores:{AN:0,CO:10,DR:0}},{text:“I take it on”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“What motivates you most?”,opts:[{text:“Precise, high-quality results”,scores:{AN:10,CO:5,DR:0}},{text:“Strong relationships and collaboration”,scores:{AN:0,CO:10,DR:0}},{text:“Big impact and new opportunities”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Your ideal work environment?”,opts:[{text:“Quiet, focused, structured”,scores:{AN:10,CO:0,DR:5}},{text:“Collaborative, open, team-oriented”,scores:{AN:0,CO:10,DR:5}},{text:“Dynamic, fast-paced, ever-changing”,scores:{AN:0,CO:0,DR:10}}]},
+{q:“How do you prefer to communicate?”,opts:[{text:“In writing, clearly and precisely”,scores:{AN:10,CO:5,DR:0}},{text:“In person, openly and empathetically”,scores:{AN:0,CO:10,DR:5}},{text:“Directly, briefly, results-focused”,scores:{AN:5,CO:0,DR:10}}]},
+{q:“Under pressure you respond…”,opts:[{text:”…with analysis and a plan”,scores:{AN:10,CO:0,DR:5}},{text:”…by talking it through with others”,scores:{AN:0,CO:10,DR:0}},{text:”…by taking immediate action”,scores:{AN:0,CO:5,DR:10}}]},
+{q:“Where do you see yourself in 10 years?”,opts:[{text:“As an expert in my field”,scores:{AN:10,CO:5,DR:0}},{text:“As a leader with a strong network”,scores:{AN:0,CO:10,DR:5}},{text:“As a founder or independent professional”,scores:{AN:0,CO:0,DR:10}}]}
+]
 };
 
-// ══════════════════════════════════════════
-//  STATE
-// ══════════════════════════════════════════
-const state = {
-  lang: detectLang(),
-  screen: "intro",
-  username: "",
-  currentQ: 0,
-  answers: [],
-  selected: null,
-  result: null
-};
+const state={lang:detectLang(),screen:“intro”,username:””,currentQ:0,answers:[],selected:null,result:null};
+const app=document.getElementById(“app”);
 
-// ══════════════════════════════════════════
-//  ALGORİTMA
-// ══════════════════════════════════════════
-function calcResult() {
-  const totals = {AN:0, CO:0, DR:0};
-  state.answers.forEach(a => {
-    totals.AN += a.scores.AN;
-    totals.CO += a.scores.CO;
-    totals.DR += a.scores.DR;
-  });
-  const maxScore = 100;
-  const sorted = Object.entries(totals).sort((a,b)=>b[1]-a[1]);
-  const mainKey = sorted[0][0];
-  return { totals, maxScore, type: TYPES[state.lang][mainKey] };
+function render(){
+app.innerHTML=””;
+const card=document.createElement(“div”);
+card.className=“card”;
+const c=CONTENT[state.lang];
+if(state.screen===“intro”) card.innerHTML=renderIntro(c);
+if(state.screen===“quiz”)  card.innerHTML=renderQuiz(c);
+if(state.screen===“result”) card.innerHTML=renderResult(c);
+app.appendChild(card);
+bindEvents(c);
 }
 
-function buildPayload(result) {
-  return {
-    quizId: "kompassPro_mini_v1",
-    lang: state.lang,
-    completedAt: new Date().toISOString(),
-    username: state.username || "anon",
-    characterType: result.type.id,
-    scores: result.totals,
-    answers: state.answers.map(a=>a.optIndex)
-  };
+function renderIntro(c){
+const types=TYPES[state.lang];
+return ` <div class="logo"><span class="logo-icon">🧭</span><span class="logo-name">${c.appName}</span><span class="logo-badge">Mini v1</span></div> <div class="lang-toggle"> <button class="lang-btn ${state.lang==="de"?"active":""}" data-lang="de">🇩🇪 DE</button> <button class="lang-btn ${state.lang==="en"?"active":""}" data-lang="en">🇬🇧 EN</button> </div> <div class="intro-label">${c.introLabel}</div> <h1 class="intro-title">${c.introTitle}</h1> <p class="intro-sub">${c.introSub}</p> <div class="type-pills"> ${Object.values(types).map(t=>`<div class="type-pill"><span class="dot" style="background:${t.color}"></span>${t.emoji} ${t.name}</div>`).join("")} </div> <label class="input-label">${c.nameLabel}</label> <input id="nameInput" class="name-input" type="text" placeholder="${c.namePlaceholder}" value="${esc(state.username)}" autocomplete="off"> <button class="btn-primary" id="startBtn">${c.startBtn}</button> <p class="meta">${c.metaLine}</p>`;
 }
 
-/* Firebase:
-function saveToFirebase(payload) {
-  firebase.firestore().collection("kompass_results").add(payload);
-}
-*/
-
-// ══════════════════════════════════════════
-//  RENDER
-// ══════════════════════════════════════════
-const app = document.getElementById("app");
-
-function render() {
-  app.innerHTML = "";
-  const card = document.createElement("div");
-  card.className = "card";
-  const c = CONTENT[state.lang];
-  if (state.screen === "intro")  card.innerHTML = renderIntro(c);
-  if (state.screen === "quiz")   card.innerHTML = renderQuiz(c);
-  if (state.screen === "result") card.innerHTML = renderResult(c);
-  app.appendChild(card);
-  bindEvents(c);
+function renderQuiz(c){
+const qs=QUESTIONS[state.lang], q=qs[state.currentQ];
+const pct=(state.currentQ/qs.length)*100;
+return ` <div class="logo"><span class="logo-icon">🧭</span><span class="logo-name">${c.appName}</span></div> <div class="progress-wrap"> <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div> <span class="progress-text">${c.questionLabel} ${state.currentQ+1} ${c.of} ${qs.length}</span> </div> <p class="q-num">${c.questionLabel} ${state.currentQ+1}</p> <h2 class="q-text">${esc(q.q)}</h2> <div class="options"> ${q.opts.map((o,i)=>`
+<button class=“opt ${state.selected===i?“selected”:””}” data-i=”${i}”>
+<span class="opt-key">${String.fromCharCode(65+i)}</span>
+<span class="opt-label">${esc(o.text)}</span>
+</button>`).join("")} </div>`;
 }
 
-function langToggle(lang) {
-  return `<div class="lang-toggle">
-    <button class="lang-btn ${lang==="de"?"active":""}" data-lang="de">🇩🇪 DE</button>
-    <button class="lang-btn ${lang==="en"?"active":""}" data-lang="en">🇬🇧 EN</button>
-  </div>`;
+function renderResult(c){
+const r=state.result, t=r.type;
+const types=TYPES[state.lang];
+const date=new Date().toLocaleDateString(state.lang===“de”?“de-DE”:“en-GB”);
+const name=state.username||(state.lang===“de”?“Besucher”:“Visitor”);
+const profileText=`${name} — KompassPro ${c.resultLabel}\n\n${t.emoji} ${t.name} · ${t.tag}\n\n${t.desc}\n\n${t.careers.join(", ")}\n\n🧭 KompassPro Mini v1 · PACDI · ${date}`;
+return ` <div class="logo"><span class="logo-icon">🧭</span><span class="logo-name">${c.appName}</span><span class="logo-badge">${c.resultLabel}</span></div> <div class="result-top"> <div class="result-emoji">${t.emoji}</div> <div class="result-tag" style="background:${t.tagBg};color:${t.color}">${t.tag}</div> <h2 class="result-name">${t.name}</h2> <p class="result-sub">${esc(t.desc)}</p> </div> <div class="score-section"> <p class="section-title">${c.sectionScores}</p> ${Object.entries(r.totals).map(([k,v])=>`
+<div class="score-row">
+<span class="score-name">${types[k].emoji} ${types[k].name}</span>
+<div class="score-track"><div class="score-fill" style="width:${(v/100)*100}%;background:${types[k].color}"></div></div>
+<span class="score-val" style="color:${types[k].color}">${v}</span>
+</div>`).join("")} </div> <div class="score-section"> <p class="section-title">${c.sectionTraits}</p> <div class="traits">${t.traits.map(tr=>`<span class="trait" style="color:${t.color};border-color:${t.color}44">${tr}</span>`).join("")}</div> </div> <div class="score-section"> <p class="section-title">${c.sectionCareers}</p> <div class="career-grid">${t.careers.map(career=>`<div class="career-item">${career}</div>`).join("")}</div> </div> <div class="profile-card"> <div class="profile-card-header"><span>${c.profileCardTitle}</span></div> <p>${esc(profileText)}</p> <div class="profile-card-footer">PACDI · ${c.appName} Mini v1 · ${date}</div> </div> <div class="share-row"> <button class="btn-share" id="copyBtn">${c.copyBtn}</button> <button class="btn-share" id="shareBtn">${c.shareBtn}</button> </div> <button class="btn-ghost" id="restartBtn">${c.restartBtn}</button> <footer>${c.footer}</footer>`;
 }
 
-function renderIntro(c) {
-  const types = TYPES[state.lang];
-  return `
-    <div class="logo">
-      <span class="logo-icon">🧭</span>
-      <span class="logo-name">${c.appName}</span>
-      <span class="logo-badge">Mini v1</span>
-    </div>
-    ${langToggle(state.lang)}
-    <div class="intro-label">${c.introLabel}</div>
-    <h1 class="intro-title">${c.introTitle}</h1>
-    <p class="intro-sub">${c.introSub}</p>
-    <div class="type-pills">
-      ${Object.values(types).map(t=>`
-        <div class="type-pill">
-          <span class="dot" style="background:${t.color}"></span>
-          ${t.emoji} ${t.name}
-        </div>`).join("")}
-    </div>
-    <label class="input-label">${c.nameLabel}</label>
-    <input id="nameInput" class="name-input" type="text" placeholder="${c.namePlaceholder}" value="${esc(state.username)}" autocomplete="off">
-    <button class="btn-primary" id="startBtn">${c.startBtn}</button>
-    <p class="meta">${c.metaLine}</p>
-  `;
+function calcResult(){
+const totals={AN:0,CO:0,DR:0};
+state.answers.forEach(a=>{totals.AN+=a.scores.AN;totals.CO+=a.scores.CO;totals.DR+=a.scores.DR;});
+const main=Object.entries(totals).sort((a,b)=>b[1]-a[1])[0][0];
+return{totals,type:TYPES[state.lang][main]};
 }
 
-function renderQuiz(c) {
-  const questions = QUESTIONS[state.lang];
-  const q = questions[state.currentQ];
-  const pct = (state.currentQ / questions.length) * 100;
-  return `
-    <div class="logo">
-      <span class="logo-icon">🧭</span>
-      <span class="logo-name">${c.appName}</span>
-    </div>
-    <div class="progress-wrap">
-      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-      <span class="progress-text">${c.questionLabel} ${state.currentQ+1} ${c.of} ${questions.length}</span>
-    </div>
-    <p class="q-num">${c.questionLabel} ${state.currentQ+1}</p>
-    <h2 class="q-text">${esc(q.q)}</h2>
-    <div class="options" id="opts">
-      ${q.opts.map((o,i)=>`
-        <button class="opt ${state.selected===i?"selected":""}" data-i="${i}">
-          <span class="opt-key">${String.fromCharCode(65+i)}</span>
-          <span class="opt-label">${esc(o.text)}</span>
-        </button>`).join("")}
-    </div>
-  `;
+function bindEvents(c){
+document.querySelectorAll(”.lang-btn”).forEach(btn=>{
+btn.addEventListener(“click”,()=>{
+state.lang=btn.dataset.lang; state.screen=“intro”;
+state.currentQ=0; state.answers=[]; state.selected=null; state.result=null;
+render();
+});
+});
+
+const startBtn=document.getElementById(“startBtn”);
+if(startBtn) startBtn.addEventListener(“click”,()=>{
+const val=document.getElementById(“nameInput”)?.value.trim();
+state.username=val||(state.lang===“de”?“Besucher”:“Visitor”);
+state.screen=“quiz”; state.currentQ=0; state.answers=[]; state.selected=null;
+render();
+});
+
+document.querySelectorAll(”.opt”).forEach(btn=>{
+btn.addEventListener(“click”,()=>{
+const i=parseInt(btn.dataset.i);
+state.selected=i; render();
+setTimeout(()=>{
+const qs=QUESTIONS[state.lang], q=qs[state.currentQ];
+state.answers.push({optIndex:i,scores:q.opts[i].scores});
+state.selected=null;
+if(state.currentQ+1<qs.length){state.currentQ++;render();}
+else{state.result=calcResult();state.screen=“result”;render();}
+},420);
+});
+});
+
+const copyBtn=document.getElementById(“copyBtn”);
+if(copyBtn) copyBtn.addEventListener(“click”,()=>{
+const t=state.result.type, date=new Date().toLocaleDateString(state.lang===“de”?“de-DE”:“en-GB”);
+const text=`${state.username} — KompassPro\n\n${t.emoji} ${t.name} · ${t.tag}\n\n${t.desc}\n\n${t.careers.join(", ")}\n\n🧭 PACDI · ${date}`;
+navigator.clipboard.writeText(text).then(()=>{copyBtn.textContent=c.copiedMsg;setTimeout(()=>copyBtn.textContent=c.copyBtn,2000);}).catch(()=>{});
+});
+
+const shareBtn=document.getElementById(“shareBtn”);
+if(shareBtn) shareBtn.addEventListener(“click”,()=>{
+const t=state.result.type;
+const text=state.lang===“de”?`Im KompassPro Karrieretest bin ich ${t.name} (${t.tag}) 🧭`:`I got ${t.name} (${t.tag}) on KompassPro! 🧭`;
+if(navigator.share) navigator.share({title:“KompassPro”,text}).catch(()=>{});
+else navigator.clipboard.writeText(text).then(()=>{shareBtn.textContent=c.copiedMsg;setTimeout(()=>shareBtn.textContent=c.shareBtn,2000);});
+});
+
+const restartBtn=document.getElementById(“restartBtn”);
+if(restartBtn) restartBtn.addEventListener(“click”,()=>{
+state.screen=“intro”; state.currentQ=0; state.answers=[]; state.selected=null; state.result=null;
+render();
+});
 }
 
-function renderResult(c) {
-  const r = state.result;
-  const t = r.type;
-  const types = TYPES[state.lang];
-  const date = new Date().toLocaleDateString(state.lang==="de"?"de-DE":"en-GB");
-  const name = state.username || (state.lang==="de"?"Besucher":"Visitor");
-
-  const profileText =
-`${name} — ${c.appName} ${c.resultLabel}
-
-${t.emoji} ${t.name} · ${t.tag}
-
-${t.desc}
-
-${c.sectionScores}:
-${Object.entries(r.totals).map(([k,v])=>`${types[k].name}: ${v}/100`).join(" | ")}
-
-🧭 ${c.appName} Mini v1 · PACDI · ${date}`;
-
-  return `
-    <div class="logo">
-      <span class="logo-icon">🧭</span>
-      <span class="logo-name">${c.appName}</span>
-      <span class="logo-badge">${c.resultLabel}</span>
-    </div>
-
-    <div class="result-top">
-      <div class="result-emoji">${t.emoji}</div>
-      <div class="result-tag" style="background:${t.tagBg};color:${t.color}">${t.tag}</div>
-      <h2 class="result-name">${t.name}</h2>
-      <p class="result-sub">${esc(t.desc)}</p>
-    </div>
-
-    <div class="score-section">
-      <p class="section-title">${c.sectionScores}</p>
-      ${Object.entries(r.totals).map(([k,v])=>`
-        <div class="score-row">
-          <span class="score-name">${types[k].emoji} ${types[k].name}</span>
-          <div class="score-track">
-            <div class="score-fill" style="width:${(v/r.maxScore)*100}%;background:${types[k].color}"></div>
-          </div>
-          <span class="score-val" style="color:${types[k].color}">${v}</span>
-        </div>`).join("")}
-    </div>
-
-    <div class="score-section">
-      <p class="section-title">${c.sectionTraits}</p>
-      <div class="traits">
-        ${t.traits.map(tr=>`<span class="trait" style="color:${t.color};border-color:${t.color}44">${tr}</span>`).join("")}
-      </div>
-    </div>
-
-    <div class="score-section">
-      <p class="section-title">${c.sectionCareers}</p>
-      <div class="career-grid">
-        ${t.careers.map(career=>`<div class="career-item">${career}</div>`).join("")}
-      </div>
-    </div>
-
-    <div class="profile-card">
-      <div class="profile-card-header"><span>${c.profileCardTitle}</span></div>
-      <p>${esc(profileText)}</p>
-      <div class="profile-card-footer">PACDI · ${c.appName} Mini v1 · ${date}</div>
-    </div>
-
-    <div class="share-row">
-      <button class="btn-share" id="copyBtn">${c.copyBtn}</button>
-      <button class="btn-share" id="shareBtn">${c.shareBtn}</button>
-    </div>
-    <button class="btn-ghost" id="restartBtn">${c.restartBtn}</button>
-    <footer>${c.footer}</footer>
-  `;
-}
-
-// ══════════════════════════════════════════
-//  EVENTS
-// ══════════════════════════════════════════
-function bindEvents(c) {
-  // dil butonları
-  document.querySelectorAll(".lang-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.lang = btn.dataset.lang;
-      state.screen = "intro";
-      state.currentQ = 0;
-      state.answers = [];
-      state.selected = null;
-      state.result = null;
-      render();
-    });
-  });
-
-  // intro start
-  const startBtn = document.getElementById("startBtn");
-  if (startBtn) {
-    startBtn.addEventListener("click", () => {
-      const val = document.getElementById("nameInput")?.value.trim();
-      state.username = val || (state.lang==="de"?"Besucher":"Visitor");
-      state.screen = "quiz";
-      state.currentQ = 0;
-      state.answers = [];
-      state.selected = null;
-      render();
-    });
-  }
-
-  // quiz — otomatik ileri
-  document.querySelectorAll(".opt").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const i = parseInt(btn.dataset.i);
-      state.selected = i;
-      render();
-      setTimeout(() => {
-        const questions = QUESTIONS[state.lang];
-        const q = questions[state.currentQ];
-        state.answers.push({ optIndex:i, scores:q.opts[i].scores });
-        state.selected = null;
-        if (state.currentQ + 1 < questions.length) {
-          state.currentQ++;
-          render();
-        } else {
-          const result = calcResult();
-          const payload = buildPayload(result);
-          console.log("Firebase Payload:", JSON.stringify(payload, null, 2));
-          state.result = result;
-          state.screen = "result";
-          render();
-        }
-      }, 420);
-    });
-  });
-
-  // copy
-  const copyBtn = document.getElementById("copyBtn");
-  if (copyBtn) {
-    copyBtn.addEventListener("click", () => {
-      const t = state.result.type;
-      const date = new Date().toLocaleDateString(state.lang==="de"?"de-DE":"en-GB");
-      const name = state.username;
-      const text = `${name} — KompassPro ${c.resultLabel}\n\n${t.emoji} ${t.name} · ${t.tag}\n\n${t.desc}\n\n${t.careers.join(", ")}\n\n🧭 KompassPro Mini v1 · PACDI · ${date}`;
-      navigator.clipboard.writeText(text)
-        .then(()=>{ copyBtn.textContent=c.copiedMsg; setTimeout(()=>copyBtn.textContent=c.copyBtn,2000); })
-        .catch(()=>{});
-    });
-  }
-
-  // share
-  const shareBtn = document.getElementById("shareBtn");
-  if (shareBtn) {
-    shareBtn.addEventListener("click", () => {
-      const t = state.result.type;
-      const text = state.lang==="de"
-        ? `Im KompassPro Karrieretest bin ich ${t.name} (${t.tag}) 🧭\nEntdecke dein Profil: kompassPro.app`
-        : `I got ${t.name} (${t.tag}) on the KompassPro career test! 🧭\nDiscover your profile: kompassPro.app`;
-      if (navigator.share) {
-        navigator.share({ title:"KompassPro", text }).catch(()=>{});
-      } else {
-        navigator.clipboard.writeText(text)
-          .then(()=>{ shareBtn.textContent=c.copiedMsg; setTimeout(()=>shareBtn.textContent=c.shareBtn,2000); });
-      }
-    });
-  }
-
-  // restart
-  const restartBtn = document.getElementById("restartBtn");
-  if (restartBtn) {
-    restartBtn.addEventListener("click", () => {
-      state.screen = "intro";
-      state.currentQ = 0;
-      state.answers = [];
-      state.selected = null;
-      state.result = null;
-      render();
-    });
-  }
-}
-
-// ══════════════════════════════════════════
-//  UTIL
-// ══════════════════════════════════════════
-function esc(str) {
-  if (!str) return "";
-  return str.replace(/[&<>"']/g, m =>
-    ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-}
+function esc(str){if(!str)return””;return str.replace(/[&<>”’]/g,m=>({”&”:”&”,”<”:”<”,”>”:”>”,’”’:”"”,”’”:”'”}[m]));}
 
 render();
 </script>
